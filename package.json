@@ -1,0 +1,8 @@
+{
+  "name": "parus-be-task01",
+  "version": "1.0.0",
+  "description": "Парус — вход через Telegram",
+  "private": true,
+  "main": "desktop.cjs",
+  "devDependencies": { "electron": "45.7.0" }
+}
