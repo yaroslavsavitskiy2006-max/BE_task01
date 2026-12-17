@@ -1,0 +1,22 @@
+name: Parus CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check client and server
+        run: |
+          node --check desktop.cjs
+          node --check client/app.js
+          ruff check .
+          ruff format --check .
+          python -m pytest -q
