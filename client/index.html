@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Парус · Вход</title>
+  <link rel="icon" href="/ui/mark.svg">
+  <link rel="stylesheet" href="/ui/style.css">
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="frame">
+      <div class="cover" aria-hidden="true"></div>
+      <div class="body">
+        <header><div class="brand"><img src="/ui/mark.svg" alt="" width="34" height="34">Парус</div><span class="mode" id="mode">Подключение</span></header>
+        <section id="LoginWindow" aria-labelledby="heading">
+          <h1 id="heading">Вход по коду</h1>
+          <p id="subtitle">Подключаемся к приложению…</p>
+          <button type="button" class="secondary" id="demo" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="16" height="14" rx="4"/><path d="M12 3v3M2 12v3m20-3v3M9 12v1m6-1v1m-5 3h4"/></svg>
+            <span id="requestText">Получить демо-код</span>
+          </button>
+          <a id="openBot" class="secondary" target="_blank" rel="noopener noreferrer" hidden>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3 2 10.5q-2 .8 0 1.6l5.2 1.6 2 6.1c.2.7.7.8 1.2.3l3-3 5.2 3.8q1.4 1 1.7-.9l2.5-15.5Q23 2 21 3M9.6 18l-.8-4.7 10.1-7-8.3 8.3Z"/></svg>
+            Открыть Telegram
+          </a>
+          <div id="reply" class="reply" hidden>
+            <div><small id="when">Код демобота</small><strong id="digits"></strong></div>
+            <button type="button" id="paste">Вставить</button>
+          </div>
+          <form id="form" autocomplete="off">
+            <label for="key">Код из 6 цифр</label>
+            <div id="pins">
+              <input id="key" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" aria-describedby="error" required>
+              <div id="cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div id="error" role="alert"></div>
+            <button type="submit" class="primary" id="submit" disabled><span id="action">Войти</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+            </button>
+          </form>
+          <footer id="hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Одноразовый код действует 3 минуты
+          </footer>
+        </section>
+        <section id="MainWindow" aria-labelledby="profileTitle" hidden>
+          <div class="person">
+            <div id="avatar"><img id="photo" alt="Аватар" hidden><span id="initials"></span></div>
+            <div><p class="success">✓ Вход выполнен</p><h1 tabindex="-1" id="profileTitle">Мой профиль</h1></div>
+          </div>
+          <dl>
+            <div><dt>Имя</dt><dd id="first"></dd></div>
+            <div><dt>Фамилия</dt><dd id="last"></dd></div>
+            <div><dt>Юзернейм</dt><dd id="username"></dd></div>
+          </dl>
+          <button type="button" class="secondary" id="logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H4v16h6M9 12h12m-5-5 5 5-5 5"/></svg>
+            Выйти
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
